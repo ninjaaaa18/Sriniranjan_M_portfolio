@@ -21,6 +21,10 @@ const focusAreas = [
   {
     title: 'OSINT & LINUX',
     description: 'Learning information-gathering techniques, command-line workflows, and Linux-based investigation.'
+  },
+  {
+    title: 'PHANTOMX-CTF 2026',
+    description: 'Organized and helped develop PHANTOMX-CTF 2026, a six-hour offline Capture The Flag competition at Atria Institute of Technology, Bengaluru. Featured 27 challenges (21 main and 6 bonus) across AI/ML and Cybersecurity, following a Jeopardy + Bonus format.'
   }
 ];
 

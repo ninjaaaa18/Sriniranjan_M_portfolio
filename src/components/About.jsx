@@ -1,10 +1,35 @@
 import ScrollReveal from './ScrollReveal';
 
-// Technical interests — the three focus areas listed in the right column.
+// Technical interests — the four focus areas listed in the right column.
 const INTERESTS = [
-  { number: '01', title: 'Software Development', description: 'Building practical applications and exploring modern web technologies.' },
-  { number: '02', title: 'Artificial Intelligence', description: 'Exploring machine learning and computer vision through hands-on projects.' },
-  { number: '03', title: 'Cybersecurity', description: 'Learning about security concepts through technical challenges and CTF practice.' }
+  {
+    number: '01',
+    title: 'Artificial Intelligence & Machine Learning',
+    description: 'Exploring machine learning, computer vision, and AI-powered applications through hands-on projects.'
+  },
+  {
+    number: '02',
+    title: 'Cybersecurity & Ethical Hacking',
+    description: 'Practicing web exploitation, cryptography, and security concepts through CTF challenges and events.'
+  },
+  {
+    number: '03',
+    title: 'Full-Stack Development',
+    description: 'Building end-to-end web applications with modern frontend frameworks, APIs, and databases.'
+  },
+  {
+    number: '04',
+    title: 'Software Engineering',
+    description: 'Designing practical, maintainable systems and solving real-world problems through clean code.'
+  }
+];
+
+const ACHIEVEMENTS = [
+  'Smart India Hackathon Phase 2 shortlisted project — Kheti Sethu.',
+  'Developed DinePulse, an AI-powered dining-related application.',
+  'Developed SWIFTORA as part of a hackathon team.',
+  'Organized and developed PhantomX-CTF 2026, a college-level cybersecurity competition.',
+  'Secured second place with a QR-Based E-Canteen System.'
 ];
 
 // Decorative corner accents, kept out of the accessibility tree.
@@ -48,29 +73,47 @@ const About = () => {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10 lg:gap-14">
             <ScrollReveal
               as="div"
-              selector=":scope > p"
+              selector=":scope > *"
               stagger={0.1}
               duration={0.7}
               className="flex flex-col gap-6 md:col-span-7"
             >
               <p className="text-base sm:text-lg text-primary-700 dark:text-dark-200 leading-relaxed break-words">
                 I&rsquo;m an Information Science and Engineering student at Atria Institute of
-                Technology, Bengaluru, interested in software development, artificial intelligence,
-                and cybersecurity.
+                Technology, Bengaluru, interested in Artificial Intelligence, Cybersecurity, and
+                Software Development.
               </p>
 
               <p className="text-base sm:text-lg text-primary-700 dark:text-dark-200 leading-relaxed break-words">
-                I enjoy turning ideas into practical applications, exploring new technologies, and
-                learning by building projects. From developing web applications to experimenting
-                with machine learning, I like understanding how things work and finding ways to
-                make them useful.
+                I enjoy transforming ideas into practical solutions, exploring emerging technologies,
+                and challenging myself through projects and hackathons.
               </p>
 
               <p className="text-base sm:text-lg text-primary-700 dark:text-dark-200 leading-relaxed break-words">
-                Hackathons and technical challenges give me opportunities to experiment with ideas,
-                collaborate with others, and approach unfamiliar problems from different
-                perspectives.
+                From developing AI-powered applications to exploring cybersecurity and helping
+                organize PhantomX-CTF 2026, I believe in learning by building, experimenting, and
+                solving real-world problems.
               </p>
+
+              <p className="text-base sm:text-lg text-primary-700 dark:text-dark-200 leading-relaxed break-words">
+                I&rsquo;m continuously expanding my technical knowledge, collaborating with others,
+                and looking for opportunities to create meaningful technology.
+              </p>
+
+              <div className="mt-2 border-t border-hairline pt-6">
+                <h3 className="label label-strong mb-4">Projects &amp; Achievements</h3>
+                <ul className="space-y-2.5">
+                  {ACHIEVEMENTS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm sm:text-base text-primary-700 dark:text-dark-200 leading-relaxed break-words"
+                    >
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </ScrollReveal>
 
             <div className="relative md:col-span-5">

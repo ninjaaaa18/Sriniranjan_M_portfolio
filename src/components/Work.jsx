@@ -4,6 +4,28 @@ import ScrollReveal from './ScrollReveal';
 // Project information
 const projects = [
   {
+    title: 'PHANTOMX-CTF 2026',
+    featured: true,
+    badges: ['FEATURED', 'CYBERSECURITY', 'EVENT ORGANIZATION', '27 CHALLENGES'],
+    description:
+      'PhantomX-CTF 2026 was a six-hour offline Capture The Flag cybersecurity competition organized by IEEE ITS, SIGHT, in association with the Departments of Information Science and Engineering and Computer Science & Data Science at Atria Institute of Technology, Bengaluru. The competition featured Jeopardy-style challenges and bonus challenges, giving participants hands-on cybersecurity problem-solving experience.',
+    highlights: [
+      '27 challenges total (21 main challenges + 6 bonus challenges)',
+      'Jeopardy + Bonus format · Six-hour offline college-level competition',
+      'AI/ML and Cybersecurity themes · Event date: 12 December 2026'
+    ],
+    contributions: [
+      'Custom frontend using React, TypeScript, Vite, and Tailwind CSS',
+      'Backend development using Node.js and TypeScript',
+      'Registration management system with dynamic team fee calculation',
+      'Payment gateway integration, participant & admin dashboards',
+      'CTFd integration and database/registration workflow management'
+    ],
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'CTFd'],
+    link: 'https://github.com/ninjaaaa18/PhantomX_2K26',
+    demo: 'https://phantom-x-2-k26.vercel.app'
+  },
+  {
     title: 'DinePulse',
     description:
       'An AI-powered restaurant management and customer wellness platform combining food ordering, nutritional insights, dietary safety analysis, inventory management, and operational recommendations.',
@@ -102,7 +124,11 @@ const Work = () => {
                     duration: 0.3,
                     ease: 'easeOut'
                   }}
-                  className="group relative flex flex-col h-full border border-hairline p-6 md:p-7 lg:p-8 bg-transparent hover:border-accent-500/50 transition-colors duration-300"
+                  className={`group relative flex flex-col h-full border p-6 md:p-7 lg:p-8 bg-transparent hover:border-accent-500/50 transition-colors duration-300 ${
+                    project.featured
+                      ? 'border-accent-500/40 dark:border-accent-400/40'
+                      : 'border-hairline'
+                  }`}
                 >
                   <ScrollReveal
                     as="div"
@@ -126,6 +152,24 @@ const Work = () => {
                       />
                     </div>
 
+                    {/* Featured & category badges */}
+                    {project.badges && project.badges.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-5">
+                        {project.badges.map((badge) => (
+                          <span
+                            key={badge}
+                            className={`label border px-2.5 py-1 ${
+                              badge === 'FEATURED'
+                                ? 'border-accent-400/40 bg-accent-400/10 text-accent-700 dark:border-accent-500/40 dark:bg-accent-500/10 dark:text-accent-400'
+                                : 'border-hairline text-fg-muted'
+                            }`}
+                          >
+                            {badge}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Project title */}
                     <h3 className="display text-2xl md:text-3xl text-fg mb-5">
                       {project.title}
@@ -142,6 +186,36 @@ const Work = () => {
                     <p className="lede mb-6">
                       {project.description}
                     </p>
+
+                    {/* Event highlights */}
+                    {project.highlights && project.highlights.length > 0 && (
+                      <div className="mb-5 border-t border-hairline pt-4">
+                        <h4 className="label label-strong mb-2.5">Event Highlights</h4>
+                        <ul className="space-y-1.5 text-sm text-fg-muted leading-relaxed">
+                          {project.highlights.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-signal" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Technical contributions */}
+                    {project.contributions && project.contributions.length > 0 && (
+                      <div className="mb-6 border-t border-hairline pt-4">
+                        <h4 className="label label-strong mb-2.5">Technical Contributions</h4>
+                        <ul className="space-y-1.5 text-sm text-fg-muted leading-relaxed">
+                          {project.contributions.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-signal" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     {/* Technology tags */}
                     {project.technologies.length > 0 && (
