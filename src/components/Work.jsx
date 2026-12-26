@@ -6,20 +6,34 @@ const projects = [
   {
     title: 'PHANTOMX-CTF 2026',
     featured: true,
-    badges: ['FEATURED', 'CYBERSECURITY', 'EVENT ORGANIZATION', '27 CHALLENGES'],
+    badges: ['FEATURED', 'CYBERSECURITY', 'EVENT ORGANIZATION', '42 CHALLENGES'],
     description:
       'PhantomX-CTF 2026 was a six-hour offline Capture The Flag cybersecurity competition organized by IEEE ITS, SIGHT, in association with the Departments of Information Science and Engineering and Computer Science & Data Science at Atria Institute of Technology, Bengaluru. The competition featured Jeopardy-style challenges and bonus challenges, giving participants hands-on cybersecurity problem-solving experience.',
     highlights: [
-      '27 challenges total (21 main challenges + 6 bonus challenges)',
-      'Jeopardy + Bonus format · Six-hour offline college-level competition',
-      'AI/ML and Cybersecurity themes · Event date: 12 December 2026'
+      '42 total challenges across multiple cybersecurity categories',
+      'Three-phase competition structure · Jeopardy + Bonus format',
+      'Six-hour offline college-level Capture The Flag competition',
+      'AI/ML and Cybersecurity themes',
+      'Held on 12 December 2026 at Atria Institute of Technology, Bengaluru'
     ],
     contributions: [
       'Custom frontend using React, TypeScript, Vite, and Tailwind CSS',
-      'Backend development using Node.js and TypeScript',
-      'Registration management system with dynamic team fee calculation',
-      'Payment gateway integration, participant & admin dashboards',
-      'CTFd integration and database/registration workflow management'
+      'Backend development using Node.js, TypeScript, and Express',
+      'Registration management with dynamic team fee calculation',
+      'Participant and administrator dashboards',
+      'CTFd integration with challenge creation, flag configuration, and attachment management',
+      'Three-phase challenge assignment, release, and closure management',
+      'Database and registration workflow management'
+    ],
+    phaseManagement: [
+      'Built a three-phase challenge organization and management system',
+      '40 challenges assigned across three phases, with 2 unassigned',
+      'Phase 1: 24 assigned challenges (23 visible)',
+      'Phase 2: 11 assigned challenges',
+      'Phase 3: 5 assigned challenges',
+      'Manual phase release controlled by Super Admin',
+      'Challenges remain locked until explicitly released',
+      'Phase closure preserves participant scores'
     ],
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'CTFd'],
     link: 'https://github.com/ninjaaaa18/PhantomX_2K26',
@@ -214,6 +228,20 @@ const Work = () => {
                             </li>
                           ))}
                         </ul>
+
+                        {project.phaseManagement && project.phaseManagement.length > 0 && (
+                          <div className="mt-4 border-t border-hairline pt-4">
+                            <h5 className="label label-strong mb-2.5">Challenge Phase Management</h5>
+                            <ul className="space-y-1.5 text-sm text-fg-muted leading-relaxed">
+                              {project.phaseManagement.map((item) => (
+                                <li key={item} className="flex items-start gap-2.5">
+                                  <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-signal" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
                     )}
 
